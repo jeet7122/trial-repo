@@ -10,6 +10,7 @@ import java.util.Scanner;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Game {
     static Random random = new Random();
+    //loads data from files
     String[] fruits = ReadData("C:\\Users\\jeett\\OneDrive\\Desktop\\Labs\\Lab1\\src\\main\\resources\\fruits.txt");
     String [] animals = ReadData("C:\\Users\\jeett\\OneDrive\\Desktop\\Labs\\Lab1\\src\\main\\resources\\animals.txt");
     String [] languages = ReadData("C:\\Users\\jeett\\OneDrive\\Desktop\\Labs\\Lab1\\src\\main\\resources\\languages.txt");
@@ -20,6 +21,7 @@ public class Game {
         game.game();
     }
 
+    //Method to read and split it to array
     static String[] ReadData(String uri){
         File file = new File(uri);
         String[] dataArray = null;
@@ -27,6 +29,7 @@ public class Game {
             while (scanner.hasNextLine()) {
                 String data = scanner.nextLine();
                 dataArray = data.split(", ");
+                //Testing purposes
                 System.out.println(Arrays.toString(dataArray));
             }
         }
@@ -36,10 +39,9 @@ public class Game {
         return dataArray;
     }
 
+    //Actual game logic
      void game() {
         Scanner keyboard = new Scanner(System.in);
-
-
         System.out.println("Welcome to the game of choice!");
         System.out.println("""
                 Which game would you like to play?
