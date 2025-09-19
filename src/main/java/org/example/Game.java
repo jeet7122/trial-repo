@@ -51,6 +51,9 @@ public class Game {
                 wrongGuesses++;
                 System.out.println("Wrong guesses: " + wrongGuesses);
             }
+            if (coveredWord.contains(String.valueOf(userInput))) {
+                System.out.println("You already guessed it!");
+            }
             for (int i = 0; i < hiddenWord.length(); i++) {
                 if (hiddenWord.charAt(i) == userInput) {
                     coveredWordChars[i] = userInput;
