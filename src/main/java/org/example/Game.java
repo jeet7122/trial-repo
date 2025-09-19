@@ -1,5 +1,8 @@
 package org.example;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Arrays;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -7,18 +10,33 @@ import java.util.Scanner;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Game {
     static Random random = new Random();
-    static String[] fruits = {"apple", "banana", "mango", "orange", "kiwi"};
-    static String [] animals = {"cow", "cat", "dog", "horse", "snake"};
-    static String [] languages = {"java", "python", "c++", "c#", "php", "javascript"};
-
+    String[] fruits = ReadData("C:\\Users\\jeett\\OneDrive\\Desktop\\Labs\\Lab1\\src\\main\\resources\\fruits.txt");
+    String [] animals = ReadData("C:\\Users\\jeett\\OneDrive\\Desktop\\Labs\\Lab1\\src\\main\\resources\\animals.txt");
+    String [] languages = ReadData("C:\\Users\\jeett\\OneDrive\\Desktop\\Labs\\Lab1\\src\\main\\resources\\languages.txt");
 
 
     public static void main(String[] args) {
-        game();
-
+        Game  game = new Game();
+        game.game();
     }
 
-    static void game() {
+    static String[] ReadData(String uri){
+        File file = new File(uri);
+        String[] dataArray = null;
+        try (Scanner scanner = new Scanner(file)){
+            while (scanner.hasNextLine()) {
+                String data = scanner.nextLine();
+                dataArray = data.split(", ");
+                System.out.println(Arrays.toString(dataArray));
+            }
+        }
+        catch (FileNotFoundException e){
+            System.out.println("File not found" + e.getMessage());
+        }
+        return dataArray;
+    }
+
+     void game() {
         Scanner keyboard = new Scanner(System.in);
 
 
