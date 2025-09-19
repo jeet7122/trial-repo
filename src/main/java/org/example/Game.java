@@ -7,7 +7,11 @@ import java.util.Scanner;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Game {
     static Random random = new Random();
-    static String[] words = {"cow", "cat", "dog", "horse", "snake"};
+    static String[] fruits = {"apple", "banana", "mango", "orange", "kiwi"};
+    static String [] animals = {"cow", "cat", "dog", "horse", "snake"};
+    static String [] languages = {"java", "python", "c++", "c#", "php", "javascript"};
+
+
 
     public static void main(String[] args) {
         game();
@@ -16,8 +20,24 @@ public class Game {
 
     static void game() {
         Scanner keyboard = new Scanner(System.in);
+
+
+        System.out.println("Welcome to the game of choice!");
+        System.out.println("""
+                Which game would you like to play?
+                1. Guess a Fruit
+                2. Guess an Animal
+                3. Guess a coding language
+                """);
+        int choice = keyboard.nextInt();
+        String hiddenWord = switch (choice) {
+            case 1 -> fruits[random.nextInt(fruits.length)];
+            case 2 -> animals[random.nextInt(animals.length)];
+            case 3 -> languages[random.nextInt(languages.length)];
+            default -> "";
+        };
+
         boolean play = true;
-        String hiddenWord = words[random.nextInt(words.length)];
         System.out.println(hiddenWord);
         String coveredWord = "*".repeat(hiddenWord.length());
         char[] coveredWordChars = coveredWord.toCharArray();
