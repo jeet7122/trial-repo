@@ -29,8 +29,6 @@ public class Game {
             while (scanner.hasNextLine()) {
                 String data = scanner.nextLine();
                 dataArray = data.split(", ");
-                //Testing purposes
-                System.out.println(Arrays.toString(dataArray));
             }
         }
         catch (FileNotFoundException e){
@@ -58,7 +56,6 @@ public class Game {
         };
 
         boolean play = true;
-        System.out.println(hiddenWord);
         String coveredWord = "*".repeat(hiddenWord.length());
         char[] coveredWordChars = coveredWord.toCharArray();
         int wrongGuesses = 0;
